@@ -12,7 +12,7 @@ export type StanceSource = "abstract_nli" | "context_nli" | "metadata_fallback";
 export type AuditMode = "paper" | "bibliography";
 export type NodeRole = "root" | "draft" | "upstream" | "downstream";
 export type EdgeDirection = "depends_on" | "cited_by";
-export type BriefGenerator = "gemini-2.5-flash" | "deterministic_fallback";
+export type BriefGenerator = string;
 export type SSEStageName =
   | "crawling"
   | "retraction_check"

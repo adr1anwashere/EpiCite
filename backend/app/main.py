@@ -2,13 +2,31 @@
 
 from __future__ import annotations
 
+from contextlib import asynccontextmanager
+from typing import AsyncIterator
+
 import torch
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import get_settings
 from app.db.database import get_retraction_count, get_showcase_count, init_db
+from app.routers.audits import router as audits_router
 from app.schemas import HealthResponse
+from app.services.audit_pipeline import get_stance_scorer, load_showcases_into_db
+from app.services.gnn_service import get_gnn_service
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
+    """Initialize SQLite, seed pre-built showcases, and load EpiGNN weights on startup."""
+    init_db()
+    load_showcases_into_db()
+    try:
+        get_gnn_service().load()
+    except FileNotFoundError:
+        pass
+    yield
 
 
 def create_app() -> FastAPI:
@@ -22,6 +40,7 @@ def create_app() -> FastAPI:
             "EpiCite — Epidemiology for Scientific Citations. "
             "Pure-PyTorch NLI + EpiGNN epistemic contagion auditor."
         ),
+        lifespan=lifespan,
     )
 
     app.add_middleware(
@@ -32,16 +51,23 @@ def create_app() -> FastAPI:
         allow_headers=["*"],
     )
 
+    app.include_router(audits_router)
+
     @app.get("/api/health", response_model=HealthResponse, tags=["system"])
     async def health() -> HealthResponse:
-        # Phase 1 reports live SQLite Retraction Watch index; Phases 2–3 add ML readiness.
+        gnn = get_gnn_service()
+        if not gnn.is_loaded:
+            try:
+                gnn.load()
+            except FileNotFoundError:
+                pass
         return HealthResponse(
             status="ok",
             version=settings.app_version,
             pytorch_version=torch.__version__,
             device="cpu",
-            nli_loaded=False,
-            epignn_loaded=False,
+            nli_loaded=get_stance_scorer().is_loaded,
+            epignn_loaded=gnn.is_loaded,
             retraction_watch_count=get_retraction_count(),
             showcases_loaded=get_showcase_count(),
         )

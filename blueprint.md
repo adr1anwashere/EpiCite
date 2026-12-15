@@ -251,12 +251,12 @@ Before writing code, the blueprint was audited for real-world solo hackathon tra
 **Target:** Day 4 (Dec 19)
 **Goal:** Wire the entire backend end-to-end—making every API endpoint, real-time progress stream, What-If simulator, and pre-seeded showcase rock solid.
 
-- [ ] Build `backend/app/services/gnn_service.py` (loads `epignn.pt` once at startup, constructs node/edge tensors, runs inference & fast What-If counterfactual re-inference).
-- [ ] Build `backend/app/services/forensic_brief.py` (strictly grounded `gemini-2.5-flash` brief citing exact `[DOI]` nodes + deterministic template fallback if API key is missing/throttled).
-- [ ] Build `backend/app/services/audit_pipeline.py` (orchestrates crawl → Retraction Watch enrich → PyTorch NLI → `EpiGNN` → Gemini Brief → SQLite save, emitting progress events for SSE).
-- [ ] Wire all FastAPI routers: `/api/health`, `/api/showcase`, `/api/audit/paper`, `/api/audit/paper/stream`, `/api/audit/upload`, `/api/audit/sample-bib`, `/api/audit/{audit_id}`, `/api/simulate`, `/api/model-card`.
-- [ ] Run `backend/scripts/generate_showcases.py` to generate and freeze the **4 real pre-seeded showcase snapshots** (Alzheimer's 2006, LK-99, Wakefield 1998, *Attention Is All You Need*) into `backend/seed_data/showcases.json` and auto-load them into SQLite on startup.
-- [ ] Write API integration tests (`backend/tests/test_api.py`).
+- [x] Build `backend/app/services/gnn_service.py` (loads `epignn.pt` once at startup, constructs node/edge tensors, runs inference & fast What-If counterfactual re-inference).
+- [x] Build `backend/app/services/forensic_brief.py` (strictly grounded `gemini-2.5-flash` brief citing exact `[DOI]` nodes + deterministic template fallback if API key is missing/throttled).
+- [x] Build `backend/app/services/audit_pipeline.py` (orchestrates crawl → Retraction Watch enrich → PyTorch NLI → `EpiGNN` → Gemini Brief → SQLite save, emitting progress events for SSE).
+- [x] Wire all FastAPI routers: `/api/health`, `/api/showcase`, `/api/audit/paper`, `/api/audit/paper/stream`, `/api/audit/upload`, `/api/audit/sample-bib`, `/api/audit/{audit_id}`, `/api/simulate`, `/api/model-card`.
+- [x] Run `backend/scripts/generate_showcases.py` to generate and freeze the **4 real pre-seeded showcase snapshots** (Alzheimer's 2006, LK-99, Wakefield 1998, *Attention Is All You Need*) into `backend/seed_data/showcases.json` and auto-load them into SQLite on startup.
+- [x] Write API integration tests (`backend/tests/test_api.py`).
 
 > **CHECKPOINT 3 (Gate):**
 > - `pytest backend/tests/` passes 100% (including mocked & live smoke tests).

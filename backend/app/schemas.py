@@ -15,7 +15,7 @@ StanceSource = Literal["abstract_nli", "context_nli", "metadata_fallback"]
 AuditMode = Literal["paper", "bibliography"]
 NodeRole = Literal["root", "draft", "upstream", "downstream"]
 EdgeDirection = Literal["depends_on", "cited_by"]
-BriefGenerator = Literal["gemini-2.5-flash", "deterministic_fallback"]
+BriefGenerator = str
 SSEStageName = Literal[
     "crawling",
     "retraction_check",
