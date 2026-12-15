@@ -1,4 +1,4 @@
-# EpiCite Production Backend Dockerfile — Hugging Face Spaces (Port 7860, 16 GB RAM, CPU PyTorch)
+# EpiCite Production Backend Dockerfile — Render Free (512 MB RAM) / Cloud Run / HF Spaces
 # Build from repository root: docker build -f backend/Dockerfile -t epicite-api .
 
 FROM python:3.12-slim
@@ -6,13 +6,14 @@ FROM python:3.12-slim
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
+    HF_HUB_DISABLE_XET=1 \
     HF_HOME=/app/.cache/huggingface \
-    TRANSFORMERS_CACHE=/app/.cache/huggingface \
     PYTHONPATH=/app/backend:/app \
+    NLI_MODEL_NAME=howey/electra-small-mnli \
     PRELOAD_NLI_ON_STARTUP=true \
-    EPICITE_DB_PATH=/app/backend/data/epicite.db
+    EPICITE_DB_PATH=/app/backend/data/epicite.db \
+    PORT=10000
 
-# Hugging Face Spaces requires running as non-root UID 1000
 RUN useradd -m -u 1000 user
 
 WORKDIR /app
@@ -36,9 +37,9 @@ RUN mkdir -p /app/backend/data /app/.cache/huggingface && \
 
 USER user
 
-# Bake DeBERTa-v3-xsmall weights, 64k+ Retraction Watch SQLite index, and 4 showcases into image
+# Bake compact 54MB PyTorch NLI weights, 64k+ Retraction Watch SQLite index, and 4 showcases
 RUN python /app/backend/scripts/preload_models.py
 
-EXPOSE 7860
+EXPOSE 10000
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "7860", "--proxy-headers"]
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-10000} --proxy-headers"]

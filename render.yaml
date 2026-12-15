@@ -1,0 +1,24 @@
+# Render 1-Click Blueprint for EpiCite FastAPI + Pure-PyTorch Backend (100% Free Tier, 512 MB RAM)
+services:
+  - type: web
+    name: epicite-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: NLI_MODEL_NAME
+        value: howey/electra-small-mnli
+      - key: PRELOAD_NLI_ON_STARTUP
+        value: "true"
+      - key: OPENALEX_MAILTO
+        value: epicite-research@example.com
+      - key: ALLOWED_ORIGINS
+        value: http://localhost:3000,http://127.0.0.1:3000
+      - key: ALLOWED_ORIGIN_REGEX
+        value: ^https://.*\.vercel\.app$
+      - key: GEMINI_API_KEY
+        sync: false
