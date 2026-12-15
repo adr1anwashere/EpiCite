@@ -10,7 +10,7 @@ import {
   type EdgeTypes,
   type NodeTypes,
 } from "@xyflow/react";
-import { Maximize2, Minus, Plus } from "lucide-react";
+import { Info, Maximize2, Minus, Plus, X } from "lucide-react";
 
 import type { AuditMode, CitationEdge, PaperNode } from "@/lib/types";
 import { CitationEdgeLine, type CitationFlowEdge } from "./CitationEdgeLine";
@@ -145,6 +145,7 @@ function GraphCanvasInner({
 }: GraphCanvasProps) {
   const { zoomIn, zoomOut, fitView, setCenter } = useReactFlow();
   const [riskOnly, setRiskOnly] = useState(false);
+  const [showHint, setShowHint] = useState(true);
 
   // Filter to risk paths if toggled (keeps root, retracted, simulated, contradicting, & integrity < 75 + their connectors)
   const { visibleNodes, visibleEdges } = useMemo(() => {
@@ -226,6 +227,8 @@ function GraphCanvasInner({
           hop: n.hop,
           role: n.role,
           displayScore,
+          hop0Score: n.per_hop_scores[0] ?? n.integrity_score,
+          playbackHop: hopIdx,
           isRetracted: n.is_retracted,
           hasExpressionOfConcern: n.has_expression_of_concern,
           isSimulatedRetracted: n.is_simulated_retracted,
@@ -304,9 +307,15 @@ function GraphCanvasInner({
         nodeTypes={NODE_TYPES}
         edgeTypes={EDGE_TYPES}
         onNodeClick={(_evt, node) => {
-          if (node.type === "paperNode") onSelectNode(node.id);
+          if (node.type === "paperNode") {
+            setShowHint(false);
+            onSelectNode(node.id);
+          }
         }}
-        onEdgeClick={(_evt, edge) => onSelectEdge(edge.id)}
+        onEdgeClick={(_evt, edge) => {
+          setShowHint(false);
+          onSelectEdge(edge.id);
+        }}
         fitView
         fitViewOptions={{ padding: 0.16, maxZoom: 1.05 }}
         minZoom={0.35}
@@ -317,6 +326,22 @@ function GraphCanvasInner({
         elementsSelectable
         className="!bg-transparent"
       />
+
+      {/* Unobtrusive onboarding hint pill (auto-hides on first node click) */}
+      {showHint && (
+        <div className="no-print epicite-fade-up absolute top-4 left-4 z-10 max-w-[360px] rounded-[10px] border border-bd bg-sf px-3 py-2 flex items-center gap-2 text-[11.5px] text-mu">
+          <Info className="h-3.5 w-3.5 shrink-0" style={{ color: "var(--hlT)" }} aria-hidden="true" />
+          <span>Tip: Click any node to inspect GNN layers or simulate its retraction.</span>
+          <button
+            type="button"
+            onClick={() => setShowHint(false)}
+            aria-label="Dismiss tip"
+            className="ml-1 shrink-0 rounded-[5px] p-0.5 text-mu hover:text-tx"
+          >
+            <X className="h-3.5 w-3.5" aria-hidden="true" />
+          </button>
+        </div>
+      )}
 
       {/* Top-right Zoom & Fit controls (ui.md §5.4) */}
       <div className="no-print absolute top-4 right-4 z-10 flex flex-col gap-1.5">

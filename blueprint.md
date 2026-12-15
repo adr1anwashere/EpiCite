@@ -300,11 +300,11 @@ Before writing code, the blueprint was audited for real-world solo hackathon tra
 **Target:** Day 7 (Dec 22)
 **Goal:** Apply the user's visual **Design `.md`** specification across every surface, typography token, graph node, animation, and responsive breakpoint so the UI hits 20/20 on Design & UX.
 
-- [ ] Ingest user's Design `.md` and map all tokens into `frontend/src/app/globals.css` and Tailwind theme config.
-- [ ] Polish custom React Flow nodes, edge animations, contagion glow states, hover tooltips, skeleton loaders, and empty/error states.
-- [ ] Verify print stylesheet (`@media print`) produces a clean, publication-grade Forensic Audit Report PDF.
-- [ ] Verify responsive usability on 1280px–1440px laptop screens (common judge screen size) as well as wider monitors.
-- [ ] Add subtle, unobtrusive onboarding hints (e.g., *"Tip: Click any node to simulate its retraction"*).
+- [x] Ingest user's Design `.md` and map all tokens into `frontend/src/app/globals.css` and Tailwind theme config.
+- [x] Polish custom React Flow nodes, edge animations, contagion glow states, hover tooltips, skeleton loaders, and empty/error states.
+- [x] Verify print stylesheet (`@media print`) produces a clean, publication-grade Forensic Audit Report PDF.
+- [x] Verify responsive usability on 1280px–1440px laptop screens (common judge screen size) as well as wider monitors.
+- [x] Add subtle, unobtrusive onboarding hints (e.g., *"Tip: Click any node to simulate its retraction"*).
 
 > **CHECKPOINT 5 (Gate):**
 > - Visual QA pass across Home, Workbench, What-If active state, Model Card modal, and Print Preview confirms full alignment with the user's Design `.md` and zero overlapping/clipped text at `1280x800` and `1440x900`.

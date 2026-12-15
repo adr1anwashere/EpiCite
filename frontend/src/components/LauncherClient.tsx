@@ -187,7 +187,7 @@ export function LauncherClient() {
             <span className="hidden md:inline-flex items-center gap-1.5 rounded-full border border-bd bg-sf2 px-2.5 py-1 font-mono text-[11px] font-medium text-mu">
               <span
                 aria-hidden="true"
-                className="h-1.5 w-1.5 rounded-full"
+                className="epicite-live-dot h-1.5 w-1.5 rounded-full"
                 style={{ backgroundColor: "var(--ver)" }}
               />
               {health.retraction_watch_count.toLocaleString()} retractions indexed · PyTorch{" "}
@@ -211,7 +211,7 @@ export function LauncherClient() {
 
       <main className="flex-1 w-full max-w-[1140px] mx-auto px-5 py-8 md:py-10 flex flex-col gap-8">
         {/* Hero + Unified Action Box */}
-        <section className="flex flex-col items-center text-center gap-5">
+        <section className="epicite-fade-up flex flex-col items-center text-center gap-5">
           <div className="flex flex-col items-center gap-2.5 max-w-[740px]">
             <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-mu">
               Epidemiology for Scientific Citations
@@ -517,24 +517,30 @@ export function LauncherClient() {
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-              {showcases.map((item) => {
+              {showcases.map((item, idx) => {
                 const vars = TIER_CSS_VARS[item.tier];
                 return (
                   <Link
                     key={item.audit_id}
                     href={`/audit/${encodeURIComponent(item.audit_id)}`}
-                    className="group rounded-[12px] border border-bd bg-sf p-4 flex flex-col justify-between gap-4 hover:border-mu transition-colors"
+                    style={{ animationDelay: `${idx * 55}ms` }}
+                    className="epicite-fade-up group rounded-[12px] border border-bd bg-sf p-4 flex flex-col justify-between gap-4 hover:-translate-y-0.5 hover:border-mu transition-[transform,border-color] duration-200"
                   >
-                    <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-start justify-between gap-2.5">
                       <div className="min-w-0 flex flex-col gap-1">
-                        <span className="font-mono text-[11px] font-medium text-mu">
+                        <span className="font-mono text-[11px] font-medium text-mu whitespace-nowrap truncate">
                           {item.year ?? "—"} · {item.status_label}
                         </span>
                         <h3 className="font-serif text-[17px] font-semibold leading-snug text-tx group-hover:underline">
                           {item.title}
                         </h3>
                       </div>
-                      <IntegrityGauge score={item.integrity_score} size={46} strokeWidth={5} />
+                      <IntegrityGauge
+                        score={item.integrity_score}
+                        size={46}
+                        strokeWidth={5}
+                        animateOnMount
+                      />
                     </div>
 
                     <p className="text-[12px] leading-relaxed text-mu line-clamp-2">
@@ -548,7 +554,7 @@ export function LauncherClient() {
                         className="h-1.5 w-full rounded-full bg-sf2 overflow-hidden flex gap-0.5"
                       >
                         <div
-                          className="h-full rounded-full"
+                          className="h-full rounded-full transition-all duration-500"
                           style={{
                             width: `${Math.max(12, Math.round(item.integrity_score))}%`,
                             backgroundColor: vars.ink,
@@ -558,8 +564,8 @@ export function LauncherClient() {
 
                       <div className="flex items-center justify-between gap-2">
                         <TierPill tier={item.tier} size="sm" />
-                        <span className="font-mono text-[11px] text-mu">
-                          {item.node_count} nodes ·{" "}
+                        <span className="font-mono text-[10.5px] text-mu whitespace-nowrap shrink-0 tabular-nums">
+                          {item.node_count}n ·{" "}
                           {item.retracted_ancestors > 0
                             ? `${item.retracted_ancestors} ret.`
                             : `${item.contradicting_edges} contr.`}

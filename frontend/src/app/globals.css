@@ -179,9 +179,83 @@ body {
   }
 }
 
+@keyframes epicite-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes epicite-delta-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes epicite-ripple {
+  0% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.16, 1.38);
+  }
+}
+
+@keyframes epicite-tab-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes epicite-live-dot {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+
 .epicite-attn-flow {
   stroke-dasharray: 8 4;
   animation: epicite-dash-flow 1.6s linear infinite;
+}
+
+.epicite-fade-up {
+  animation: epicite-fade-up 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.epicite-delta-pop {
+  animation: epicite-delta-pop 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.epicite-ripple-ring {
+  animation: epicite-ripple 720ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.epicite-tab-fade {
+  animation: epicite-tab-fade 120ms ease-out both;
+}
+
+.epicite-live-dot {
+  animation: epicite-live-dot 2.4s ease-in-out infinite;
 }
 
 /* Strip default React Flow selection box so our ui.md §5.4 highlight ring shines */
@@ -239,9 +313,20 @@ body {
   body {
     background: none !important;
     font-size: 12pt;
+    color: var(--tx) !important;
   }
 
   .no-print {
     display: none !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  tr,
+  section {
+    break-inside: avoid;
   }
 }

@@ -289,17 +289,17 @@ export function AuditWorkbench({ auditId }: AuditWorkbenchProps) {
     audit.stats.retracted_ancestors + toggledIds.length;
 
   return (
-    <div className="min-h-screen lg:h-screen flex flex-col bg-bg text-tx lg:overflow-hidden">
-      {/* Top Header / KPI Bar (ui.md §4.1 & §5.1 — 68px) */}
-      <header className="min-h-[68px] shrink-0 border-b border-bd bg-sf px-5 py-2 flex flex-wrap xl:flex-nowrap items-center gap-x-5 gap-y-2">
+    <div className="min-h-screen lg:h-screen flex flex-col bg-bg text-tx lg:overflow-hidden print:block print:h-auto print:overflow-visible">
+      {/* Top Header / KPI Bar (ui.md §4.1 & §5.1 — 68px, single-row at 1280px & 1440px) */}
+      <header className="min-h-[68px] shrink-0 border-b border-bd bg-sf px-4 2xl:px-5 py-2 flex flex-wrap lg:flex-nowrap items-center gap-x-3.5 2xl:gap-x-5 gap-y-2 print:border-b print:px-0">
         <EpiCiteMark />
 
         <div className="hidden sm:block h-[34px] w-px bg-bd shrink-0" aria-hidden="true" />
 
-        <div className="min-w-0 max-w-[280px] xl:max-w-[320px] flex flex-col">
+        <div className="min-w-0 max-w-[190px] xl:max-w-[250px] 2xl:max-w-[320px] flex flex-col print:max-w-none">
           <h1
             title={audit.root_title}
-            className="truncate font-serif text-[17px] font-semibold leading-tight text-tx"
+            className="truncate font-serif text-[16px] xl:text-[17px] font-semibold leading-tight text-tx print:whitespace-normal"
           >
             {audit.root_title}
           </h1>
@@ -312,13 +312,13 @@ export function AuditWorkbench({ auditId }: AuditWorkbenchProps) {
           </span>
         </div>
 
-        <div className="hidden xl:block flex-1" />
+        <div className="hidden lg:block flex-1" />
 
         {/* Integrity Gauge + Tier Pill */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2.5 shrink-0">
           <IntegrityGauge score={displayedRootScore} />
           <div className="flex flex-col gap-1">
-            <span className="text-[11px] font-medium text-mu leading-none">
+            <span className="text-[11px] font-medium text-mu leading-none whitespace-nowrap">
               Epistemic Integrity
             </span>
             <TierPill tier={displayedRootTier} />
@@ -328,13 +328,13 @@ export function AuditWorkbench({ auditId }: AuditWorkbenchProps) {
         <div className="hidden md:block h-[34px] w-px bg-bd shrink-0" aria-hidden="true" />
 
         {/* KPIs: Retracted ancestors & Contradicting edges */}
-        <div className="flex items-center gap-5 shrink-0">
+        <div className="flex items-center gap-3.5 2xl:gap-5 shrink-0">
           <div className="flex flex-col gap-0.5">
-            <span className="text-[11px] font-medium text-mu leading-none">
+            <span className="text-[11px] font-medium text-mu leading-none whitespace-nowrap">
               Retracted ancestors
             </span>
             <span
-              className="font-mono text-[20px] font-semibold leading-tight"
+              className="font-mono text-[20px] font-semibold leading-tight tabular-nums"
               style={{
                 color:
                   retractedDisplayCount > 0 ? "var(--compT)" : "var(--verT)",
@@ -344,11 +344,11 @@ export function AuditWorkbench({ auditId }: AuditWorkbenchProps) {
             </span>
           </div>
           <div className="flex flex-col gap-0.5">
-            <span className="text-[11px] font-medium text-mu leading-none">
+            <span className="text-[11px] font-medium text-mu leading-none whitespace-nowrap">
               Contradicting edges
             </span>
             <span
-              className="font-mono text-[20px] font-semibold leading-tight"
+              className="font-mono text-[20px] font-semibold leading-tight tabular-nums"
               style={{
                 color:
                   audit.stats.contradicting_edges > 0
@@ -361,27 +361,28 @@ export function AuditWorkbench({ auditId }: AuditWorkbenchProps) {
           </div>
         </div>
 
-        <div className="hidden xl:block h-[34px] w-px bg-bd shrink-0" aria-hidden="true" />
+        <div className="hidden lg:block h-[34px] w-px bg-bd shrink-0 no-print" aria-hidden="true" />
 
         {/* Actions + Theme Switch */}
-        <div className="no-print flex items-center gap-2 shrink-0 ml-auto xl:ml-0">
+        <div className="no-print flex items-center gap-1.5 xl:gap-2 shrink-0 ml-auto lg:ml-0">
           <button
             type="button"
             onClick={handleCopyShare}
-            className="h-[36px] rounded-[9px] border border-bd bg-sf px-3 inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-tx hover:border-mu transition-colors"
+            aria-label="Copy share link"
+            className="h-[36px] rounded-[9px] border border-bd bg-sf px-2.5 xl:px-3 inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-tx hover:border-mu transition-colors"
           >
             {copiedShare ? (
               <Check className="h-[15px] w-[15px]" style={{ color: "var(--verT)" }} aria-hidden="true" />
             ) : (
               <Share2 className="h-[15px] w-[15px]" aria-hidden="true" />
             )}
-            <span>{copiedShare ? "Copied" : "Share"}</span>
+            <span className="hidden xl:inline">{copiedShare ? "Copied" : "Share"}</span>
           </button>
 
           <button
             type="button"
             onClick={() => downloadAuditMarkdown(audit)}
-            className="h-[36px] rounded-[9px] border border-bd bg-sf px-3 inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-tx hover:border-mu transition-colors"
+            className="h-[36px] rounded-[9px] border border-bd bg-sf px-2.5 xl:px-3 inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-tx hover:border-mu transition-colors whitespace-nowrap"
           >
             <Download className="h-[15px] w-[15px]" aria-hidden="true" />
             <span>Export .md</span>
@@ -400,7 +401,7 @@ export function AuditWorkbench({ auditId }: AuditWorkbenchProps) {
           <button
             type="button"
             onClick={() => setModelCardOpen(true)}
-            className="h-[36px] rounded-[9px] border border-bd bg-sf px-3 inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-tx hover:border-mu transition-colors"
+            className="h-[36px] rounded-[9px] border border-bd bg-sf px-2.5 xl:px-3 inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-tx hover:border-mu transition-colors whitespace-nowrap"
           >
             <Cpu className="h-[15px] w-[15px]" aria-hidden="true" />
             <span>Model card</span>
@@ -424,7 +425,7 @@ export function AuditWorkbench({ auditId }: AuditWorkbenchProps) {
       )}
 
       {/* Main Split: Interactive Graph Canvas + Right Docked Drawer */}
-      <div className="flex-1 min-h-0 flex flex-col lg:flex-row">
+      <div className="flex-1 min-h-0 flex flex-col lg:flex-row print:block print:overflow-visible">
         <GraphCanvas
           mode={audit.mode}
           nodes={mergedNodes}
