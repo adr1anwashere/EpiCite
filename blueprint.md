@@ -270,13 +270,13 @@ Before writing code, the blueprint was audited for real-world solo hackathon tra
 **Target:** Days 5–6 (Dec 20–21)
 **Goal:** Build the complete interactive web application connected to the live local backend, using cleanly tokenized styles ready for the upcoming Design `.md`.
 
-- [ ] Build `frontend/src/lib/api.ts` (typed REST client + SSE stream reader + Markdown/Print export utilities).
-- [ ] Build Landing / Audit Launcher (`/`):
+- [x] Build `frontend/src/lib/api.ts` (typed REST client + SSE stream reader + Markdown/Print export utilities).
+- [x] Build Landing / Audit Launcher (`/`):
   - Single-Paper DOI / arXiv / Title search bar + example quick-fills.
   - Drag-and-drop PDF / `.bib` upload tab + **1-click "Try Sample Bibliography"** button.
   - 4 Famous Controversy Showcase cards showing live integrity badges.
   - Live SSE progress stepper during active audits + silent `/api/health` warm-up call.
-- [ ] Build Audit Workbench (`/audit/[id]`):
+- [x] Build Audit Workbench (`/audit/[id]`):
   - **Top KPI Bar:** Epistemic Integrity Gauge (0–100), Risk Tier badge, Retracted Ancestors, Contradicting Edges, Share Link, Export `.md` / Print PDF, and **"PyTorch Model Card"** modal button.
   - **Interactive Graph Canvas (`GraphCanvas.tsx`):** React Flow + `dagre` layout, custom paper nodes (color-coded by integrity score, badges for Retracted / Simulated-Retracted / Root), weighted edges (red dashed for `Contradicts`, green for `Supports`, pulsing contagion highlight along high-attention risk paths).
   - **Right Docked Drawer:**

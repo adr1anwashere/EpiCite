@@ -170,6 +170,27 @@ body {
   background-size: 22px 22px;
 }
 
+@keyframes epicite-dash-flow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.epicite-attn-flow {
+  stroke-dasharray: 8 4;
+  animation: epicite-dash-flow 1.6s linear infinite;
+}
+
+/* Strip default React Flow selection box so our ui.md §5.4 highlight ring shines */
+.react-flow__node.selected,
+.react-flow__node:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
 :focus-visible {
   outline: 2px solid var(--hl);
   outline-offset: 2px;
