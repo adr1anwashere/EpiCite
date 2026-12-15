@@ -13,9 +13,26 @@ import type {
   SimulationResponse,
 } from "./types";
 
-const API_BASE = (
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"
-).replace(/\/+$/, "");
+const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "").replace(/\/+$/, "");
+
+function saveAuditToSession(audit: AuditResponse): void {
+  if (typeof window === "undefined") return;
+  try {
+    sessionStorage.setItem(`epicite-audit-${audit.audit_id}`, JSON.stringify(audit));
+  } catch {
+    // Ignore storage quota / private mode errors.
+  }
+}
+
+function loadAuditFromSession(auditId: string): AuditResponse | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = sessionStorage.getItem(`epicite-audit-${auditId}`);
+    return raw ? (JSON.parse(raw) as AuditResponse) : null;
+  } catch {
+    return null;
+  }
+}
 
 async function handleJson<T>(resp: Response): Promise<T> {
   if (!resp.ok) {
@@ -51,6 +68,11 @@ export async function fetchAudit(auditId: string): Promise<AuditResponse> {
     `${API_BASE}/api/audit/${encodeURIComponent(auditId)}`,
     { cache: "no-store" },
   );
+  if (resp.ok) {
+    return (await resp.json()) as AuditResponse;
+  }
+  const cached = loadAuditFromSession(auditId);
+  if (cached) return cached;
   return handleJson<AuditResponse>(resp);
 }
 
@@ -125,6 +147,7 @@ export async function streamPaperAudit(
   if (!finalAudit) {
     throw new Error("Audit stream ended before returning a completed report.");
   }
+  saveAuditToSession(finalAudit);
   return finalAudit;
 }
 
@@ -135,7 +158,9 @@ export async function uploadBibliographyFile(file: File): Promise<AuditResponse>
     method: "POST",
     body: form,
   });
-  return handleJson<AuditResponse>(resp);
+  const audit = await handleJson<AuditResponse>(resp);
+  saveAuditToSession(audit);
+  return audit;
 }
 
 export async function runWhatIfSimulation(params: {
