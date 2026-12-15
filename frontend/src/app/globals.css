@@ -1,0 +1,226 @@
+@import "tailwindcss";
+
+/* ─── EpiCite Design System Tokens (ui.md §2.4) ────────────────────────── */
+/* Direction: Archival Paper & Oxford Slate                                */
+/* Never hardcode hex values in components — use these tokens only.        */
+
+:root,
+[data-theme="light"] {
+  --bg: #F7F5F0;
+  --sf: #FCFBF8;
+  --sf2: #EFECE4;
+  --bd: #E4DFD4;
+  --grid: #DDD6C7;
+  --tx: #1B1F26;
+  --txT: #1B1F26;
+  --mu: #646A73;
+  --ac: #2B59C3;
+  --acs: #E3EAF8;
+  --onac: #FFFFFF;
+  --hl: #2B59C3;
+  --hlT: #2B59C3;
+
+  --comp: #C23B3B;
+  --compS: #F7E4E0;
+  --compT: #B02F2F;
+
+  --cont: #C86428;
+  --contS: #F7E8DC;
+  --contT: #A5501B;
+
+  --watch: #A67C1E;
+  --watchS: #F5EDD3;
+  --watchT: #7F5E10;
+
+  --ver: #247A57;
+  --verS: #E1F0E8;
+  --verT: #1F6E4E;
+
+  --modal-shadow: 0 12px 40px rgb(0 0 0 / 0.18);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #11141B;
+  --sf: #181C26;
+  --sf2: #202635;
+  --bd: #272E3F;
+  --grid: #232A3A;
+  --tx: #ECEAE4;
+  --txT: #ECEAE4;
+  --mu: #8E96A8;
+  --ac: #6B93FF;
+  --acs: #222C4D;
+  --onac: #11141B;
+  --hl: #6B93FF;
+  --hlT: #6B93FF;
+
+  --comp: #F06464;
+  --compS: #3A1D20;
+  --compT: #F06464;
+
+  --cont: #F0904B;
+  --contS: #3A2616;
+  --contT: #F0904B;
+
+  --watch: #E5B84B;
+  --watchS: #352C14;
+  --watchT: #E5B84B;
+
+  --ver: #45C48E;
+  --verS: #14332A;
+  --verT: #45C48E;
+
+  --modal-shadow: 0 12px 40px rgb(0 0 0 / 0.5);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11141B;
+    --sf: #181C26;
+    --sf2: #202635;
+    --bd: #272E3F;
+    --grid: #232A3A;
+    --tx: #ECEAE4;
+    --txT: #ECEAE4;
+    --mu: #8E96A8;
+    --ac: #6B93FF;
+    --acs: #222C4D;
+    --onac: #11141B;
+    --hl: #6B93FF;
+    --hlT: #6B93FF;
+
+    --comp: #F06464;
+    --compS: #3A1D20;
+    --compT: #F06464;
+
+    --cont: #F0904B;
+    --contS: #3A2616;
+    --contT: #F0904B;
+
+    --watch: #E5B84B;
+    --watchS: #352C14;
+    --watchT: #E5B84B;
+
+    --ver: #45C48E;
+    --verS: #14332A;
+    --verT: #45C48E;
+
+    --modal-shadow: 0 12px 40px rgb(0 0 0 / 0.5);
+    color-scheme: dark;
+  }
+}
+
+/* ─── Tailwind v4 Token Mapping (ui.md §2.5 & §3) ──────────────────────── */
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-sf: var(--sf);
+  --color-sf2: var(--sf2);
+  --color-bd: var(--bd);
+  --color-grid: var(--grid);
+  --color-tx: var(--tx);
+  --color-mu: var(--mu);
+  --color-ac: var(--ac);
+  --color-acs: var(--acs);
+  --color-onac: var(--onac);
+  --color-hl: var(--hl);
+  --color-hl-text: var(--hlT);
+
+  --color-comp: var(--comp);
+  --color-comp-soft: var(--compS);
+  --color-comp-text: var(--compT);
+
+  --color-cont: var(--cont);
+  --color-cont-soft: var(--contS);
+  --color-cont-text: var(--contT);
+
+  --color-watch: var(--watch);
+  --color-watch-soft: var(--watchS);
+  --color-watch-text: var(--watchT);
+
+  --color-ver: var(--ver);
+  --color-ver-soft: var(--verS);
+  --color-ver-text: var(--verT);
+
+  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+/* ─── Base & Accessibility Defaults (ui.md §7, §8, §9) ─────────────────── */
+
+html {
+  background: var(--bg);
+  color: var(--tx);
+}
+
+body {
+  background: var(--bg);
+  color: var(--tx);
+  font-family: var(--font-sans);
+  transition: background-color 200ms ease-out, color 200ms ease-out, border-color 200ms ease-out;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dot-grid-canvas {
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--grid) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--hl);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  :root,
+  [data-theme="dark"] {
+    --bg: transparent;
+    --sf: #FCFBF8;
+    --sf2: #EFECE4;
+    --bd: #E4DFD4;
+    --tx: #1B1F26;
+    --txT: #1B1F26;
+    --mu: #646A73;
+    --ac: #2B59C3;
+    --acs: #E3EAF8;
+    --hl: #2B59C3;
+    --hlT: #2B59C3;
+    --comp: #C23B3B;
+    --compS: #F7E4E0;
+    --compT: #B02F2F;
+    --cont: #C86428;
+    --contS: #F7E8DC;
+    --contT: #A5501B;
+    --watch: #A67C1E;
+    --watchS: #F5EDD3;
+    --watchT: #7F5E10;
+    --ver: #247A57;
+    --verS: #E1F0E8;
+    --verT: #1F6E4E;
+    color-scheme: light;
+  }
+
+  body {
+    background: none !important;
+    font-size: 12pt;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}

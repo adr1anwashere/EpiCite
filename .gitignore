@@ -1,0 +1,44 @@
+# Python & Virtual Environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Node & Next.js
+node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+npm-debug.log*
+.vercel/
+
+# Local Databases, Raw Downloads & Large Intermediate Datasets
+backend/data/*.db
+backend/data/*.db-journal
+backend/data/*.db-wal
+backend/data/*.csv
+ml/data/*.pt
+ml/data/*.json
+ml/data/*.csv
+
+# Keep trained model artifacts & showcase snapshots tracked:
+!ml/artifacts/epignn.pt
+!ml/artifacts/eval_report.json
+!backend/seed_data/showcases.json
+!backend/seed_data/sample_bibliography.bib
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
