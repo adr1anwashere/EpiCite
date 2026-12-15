@@ -33,7 +33,7 @@ class Settings(BaseSettings):
     ml_artifacts_dir: str = str(REPO_ROOT / "ml" / "artifacts")
 
     # Models
-    nli_model_name: str = "MoritzLaurer/DeBERTa-v3-xsmall-mnli-fever-anli-ling-wanli"
+    nli_model_name: str = "cross-encoder/nli-deberta-v3-xsmall"
     epignn_weights_path: str = str(REPO_ROOT / "ml" / "artifacts" / "epignn.pt")
     eval_report_path: str = str(REPO_ROOT / "ml" / "artifacts" / "eval_report.json")
 

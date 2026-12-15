@@ -229,16 +229,16 @@ Before writing code, the blueprint was audited for real-world solo hackathon tra
 **Target:** Days 2–3 (Dec 17–18)
 **Goal:** Build, train, evaluate, and benchmark the complete pure-PyTorch two-stage ML pipeline—with real non-circular metrics you can proudly show Dr. Aliza.
 
-- [ ] **Stage 1 (`backend/app/services/stance_scorer.py`):** Implement batched PyTorch NLI inference with `MoritzLaurer/DeBERTa-v3-xsmall-mnli-fever-anli-ling-wanli` (`max_length=256`, `torch.inference_mode()`), explicit `metadata_fallback` when abstracts are absent, and optional best-effort Semantic Scholar context enrichment (2s timeout).
-- [ ] **Training Dataset (`ml/build_dataset.py`):** Harvest ~300–400 real OpenAlex citation subgraphs anchored on real retracted papers from Retraction Watch + matched healthy controls, run Stage 1 NLI edge scoring, and save compact processed graph tensors (`ml/data/dataset.pt`).
-- [ ] **Stage 2 (`ml/model.py`):** Implement pure-`torch.nn` 3-layer **Edge-Conditioned `EpiGNN`** returning:
+- [x] **Stage 1 (`backend/app/services/stance_scorer.py`):** Implement batched PyTorch NLI inference with `MoritzLaurer/DeBERTa-v3-xsmall-mnli-fever-anli-ling-wanli` (`max_length=256`, `torch.inference_mode()`), explicit `metadata_fallback` when abstracts are absent, and optional best-effort Semantic Scholar context enrichment (2s timeout).
+- [x] **Training Dataset (`ml/build_dataset.py`):** Harvest ~300–400 real OpenAlex citation subgraphs anchored on real retracted papers from Retraction Watch + matched healthy controls, run Stage 1 NLI edge scoring, and save compact processed graph tensors (`ml/data/dataset.pt`).
+- [x] **Stage 2 (`ml/model.py`):** Implement pure-`torch.nn` 3-layer **Edge-Conditioned `EpiGNN`** returning:
   - `final_scores` (`[N]`)
   - `per_hop_scores` (`[4, N]` for Hop 0, 1, 2, 3)
   - `edge_attention` (`[E]` normalized importance weights for UI explainability)
-- [ ] **Training & Evaluation (`ml/train.py`):** Train `EpiGNN` using real held-out masked-node supervision + monotonic counterfactual retraction loss. Benchmark against:
+- [x] **Training & Evaluation (`ml/train.py`):** Train `EpiGNN` using real held-out masked-node supervision + monotonic counterfactual retraction loss. Benchmark against:
   1. Naive 1-hop retraction lookup baseline
   2. Fixed exponential hop-decay baseline
-- [ ] Save trained checkpoint to `ml/artifacts/epignn.pt` and structured metrics to `ml/artifacts/eval_report.json` (ROC-AUC, F1, MAE, monotonicity pass rate, CPU inference latency).
+- [x] Save trained checkpoint to `ml/artifacts/epignn.pt` and structured metrics to `ml/artifacts/eval_report.json` (ROC-AUC, F1, MAE, monotonicity pass rate, CPU inference latency).
 
 > **CHECKPOINT 2 (Gate):**
 > - `python ml/train.py --eval-only` runs cleanly on CPU and outputs `ml/artifacts/eval_report.json`.

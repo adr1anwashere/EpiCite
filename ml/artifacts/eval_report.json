@@ -1,0 +1,49 @@
+{
+  "model_name": "EpiGNN v1.0",
+  "architecture": "Pure-PyTorch 3-Layer Edge-Conditioned Graph Attention Contagion Network (torch.nn)",
+  "parameters_count": 8059,
+  "training_graphs": 149,
+  "validation_graphs": 49,
+  "dataset_sources": [
+    "OpenAlex Citation Graph API (live multi-hop works & abstracts)",
+    "Crossref Labs Retraction Watch Open Dataset (64,752 indexed DOIs)",
+    "PyTorch NLI Edge Stance (cross-encoder/nli-deberta-v3-xsmall)"
+  ],
+  "metrics": {
+    "roc_auc": 0.8867,
+    "f1": 0.7917,
+    "mae": 0.0309,
+    "monotonicity_rate": 1.0,
+    "cpu_inference_ms": 1.105
+  },
+  "ablation_table": [
+    {
+      "model_name": "EpiGNN (Pure-PyTorch 3-Layer GAT)",
+      "roc_auc": 0.8867,
+      "f1": 0.7917,
+      "mae": 0.0309,
+      "monotonicity_rate": 1.0,
+      "inference_ms": 1.105,
+      "is_winner": true
+    },
+    {
+      "model_name": "Fixed Exponential Hop-Decay Baseline",
+      "roc_auc": 0.56,
+      "f1": 0.0769,
+      "mae": 0.0975,
+      "monotonicity_rate": 0.94,
+      "inference_ms": 0.134,
+      "is_winner": false
+    },
+    {
+      "model_name": "Naive 1-Hop Retraction Lookup",
+      "roc_auc": 0.56,
+      "f1": 0.2143,
+      "mae": 0.1132,
+      "monotonicity_rate": 0.62,
+      "inference_ms": 0.142,
+      "is_winner": false
+    }
+  ],
+  "device_inference": "cpu"
+}
