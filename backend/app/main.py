@@ -7,11 +7,13 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import get_settings
+from app.db.database import get_retraction_count, get_showcase_count, init_db
 from app.schemas import HealthResponse
 
 
 def create_app() -> FastAPI:
     settings = get_settings()
+    init_db()
 
     app = FastAPI(
         title=settings.app_name,
@@ -32,7 +34,7 @@ def create_app() -> FastAPI:
 
     @app.get("/api/health", response_model=HealthResponse, tags=["system"])
     async def health() -> HealthResponse:
-        # Phase 0 baseline; Phases 1–3 will populate live service readiness.
+        # Phase 1 reports live SQLite Retraction Watch index; Phases 2–3 add ML readiness.
         return HealthResponse(
             status="ok",
             version=settings.app_version,
@@ -40,8 +42,8 @@ def create_app() -> FastAPI:
             device="cpu",
             nli_loaded=False,
             epignn_loaded=False,
-            retraction_watch_count=0,
-            showcases_loaded=0,
+            retraction_watch_count=get_retraction_count(),
+            showcases_loaded=get_showcase_count(),
         )
 
     return app

@@ -210,13 +210,13 @@ Before writing code, the blueprint was audited for real-world solo hackathon tra
 **Target:** Day 1 Afternoon–Evening (Dec 16)
 **Goal:** Prove live, fast, bounded multi-hop citation graph ingestion from real scientific APIs plus reference extraction from uploaded `.pdf` and `.bib` files.
 
-- [ ] Build `backend/app/db/database.py` (SQLite schema for `retraction_watch`, `papers_cache`, `audits`) and `backend/scripts/index_retraction_watch.py` (downloads Crossref Labs Retraction Watch CSV, maps retraction reasons → `severity` in `[0.25, 1.0]`, bulk-inserts indexed by normalized DOI).
-- [ ] Build `backend/app/services/openalex.py`:
+- [x] Build `backend/app/db/database.py` (SQLite schema for `retraction_watch`, `papers_cache`, `audits`) and `backend/scripts/index_retraction_watch.py` (downloads Crossref Labs Retraction Watch CSV, maps retraction reasons → `severity` in `[0.25, 1.0]`, bulk-inserts indexed by normalized DOI).
+- [x] Build `backend/app/services/openalex.py`:
   - Resolves DOI, arXiv ID, or title query to an OpenAlex work.
   - Reconstructs clean abstracts from `abstract_inverted_index`.
   - Implements **Risk-Aware Priority BFS Crawler** using OpenAlex batch filters (`50 works/request`), separating upstream dependencies & top downstream blast radius, capped at `max_nodes=45`, `max_edges=90`, `15s` timeout, backed by SQLite `papers_cache`.
-- [ ] Build `backend/app/services/reference_parser.py`: 3-tier `.bib` + `.pdf` extractor (handles wrapped DOIs, arXiv IDs, and fallback title resolution via OpenAlex/CrossRef) + create `backend/seed_data/sample_bibliography.bib`.
-- [ ] Write unit + integration tests in `backend/tests/test_ingestion.py`.
+- [x] Build `backend/app/services/reference_parser.py`: 3-tier `.bib` + `.pdf` extractor (handles wrapped DOIs, arXiv IDs, and fallback title resolution via OpenAlex/CrossRef) + create `backend/seed_data/sample_bibliography.bib`.
+- [x] Write unit + integration tests in `backend/tests/test_ingestion.py`.
 
 > **CHECKPOINT 1 (Gate):**
 > - SQLite `retraction_watch` table contains indexed DOIs and resolves Lesné 2006 & Wakefield 1998 in `<5ms` with real retraction reasons.

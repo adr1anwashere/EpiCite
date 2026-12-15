@@ -41,7 +41,7 @@ class Settings(BaseSettings):
     max_nodes: int = 45
     max_edges: int = 90
     max_hops: int = 3
-    crawl_timeout_sec: float = 15.0
+    crawl_timeout_sec: float = 20.0
     max_upload_bytes: int = 10 * 1024 * 1024  # 10 MB
 
     # CORS
