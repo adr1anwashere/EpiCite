@@ -133,6 +133,13 @@ class GNNService:
         model = EpiGNN(**ckpt["config"])
         model.load_state_dict(ckpt["state_dict"])
         model.eval()
+        # Warm up PyTorch CPU kernels so even the first /api/simulate request runs in <5ms
+        with torch.inference_mode():
+            _ = model(
+                torch.zeros((2, 10), dtype=torch.float32),
+                torch.tensor([[0], [1]], dtype=torch.long),
+                torch.zeros((1, 5), dtype=torch.float32),
+            )
         self._model = model
 
     def get_model_card(self) -> ModelCardResponse:

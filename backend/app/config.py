@@ -36,6 +36,7 @@ class Settings(BaseSettings):
     nli_model_name: str = "cross-encoder/nli-deberta-v3-xsmall"
     epignn_weights_path: str = str(REPO_ROOT / "ml" / "artifacts" / "epignn.pt")
     eval_report_path: str = str(REPO_ROOT / "ml" / "artifacts" / "eval_report.json")
+    preload_nli_on_startup: bool = False
 
     # Crawl & upload guardrails
     max_nodes: int = 45
@@ -46,6 +47,7 @@ class Settings(BaseSettings):
 
     # CORS
     allowed_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
+    allowed_origin_regex: str = r"^https://.*\.vercel\.app$"
 
     @property
     def cors_origins_list(self) -> list[str]:

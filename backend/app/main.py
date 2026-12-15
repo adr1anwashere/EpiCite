@@ -19,13 +19,19 @@ from app.services.gnn_service import get_gnn_service
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
-    """Initialize SQLite, seed pre-built showcases, and load EpiGNN weights on startup."""
+    """Initialize SQLite, seed pre-built showcases, and load PyTorch models on startup."""
+    settings = get_settings()
     init_db()
     load_showcases_into_db()
     try:
         get_gnn_service().load()
     except FileNotFoundError:
         pass
+    if settings.preload_nli_on_startup:
+        try:
+            get_stance_scorer().load()
+        except Exception:
+            pass
     yield
 
 
@@ -46,12 +52,24 @@ def create_app() -> FastAPI:
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins_list,
+        allow_origin_regex=settings.allowed_origin_regex or None,
         allow_credentials=True,
         allow_methods=["*"],
         allow_headers=["*"],
     )
 
     app.include_router(audits_router)
+
+    @app.get("/", tags=["system"])
+    async def root() -> dict[str, str]:
+        """Root 200 OK endpoint required for Hugging Face Spaces health checks."""
+        return {
+            "service": settings.app_name,
+            "version": settings.app_version,
+            "status": "ok",
+            "health": "/api/health",
+            "docs": "/docs",
+        }
 
     @app.get("/api/health", response_model=HealthResponse, tags=["system"])
     async def health() -> HealthResponse:
