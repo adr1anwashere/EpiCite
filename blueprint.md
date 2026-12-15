@@ -337,16 +337,15 @@ Before writing code, the blueprint was audited for real-world solo hackathon tra
 **Target:** Days 9–10 (Dec 24–25 — Submit well before Dec 26 @ 5:00 AM GMT+7)
 **Goal:** Nail **Presentation & Impact (20%)** with a memorable 3-minute demo video, crisp screenshots, reproducible GitHub repo, and compelling Devpost writeup.
 
-- [ ] Write publication-grade `README.md` (problem statement, architecture Mermaid diagram, PyTorch `EpiGNN` model card & ablation table, local setup instructions, live demo link).
-- [ ] Capture 5–6 crisp high-res screenshots (Landing + Showcases, Alzheimer's Contagion Graph, What-If Simulation Delta, Bibliography PDF Audit, PyTorch Model Card).
-- [ ] Script & record a **2.5–3.5 minute Demo Video**:
-  - `0:00–0:30` Hook: The hidden "citation contagion" problem (*paper isn't retracted, yet built on retracted foundations*).
-  - `0:30–1:15` Live Showcase: Alzheimer's 2006 blast radius + **Hop 0 → Hop 3 GNN playback** + grounded Forensic Brief.
-  - `1:15–1:55` **"Whoa" Moment:** Live **What-If Retraction Simulator** + clicking an edge to inspect PyTorch NLI probabilities & `EpiGNN` attention attribution.
+- [x] Write publication-grade `README.md` (problem statement, architecture Mermaid diagram, PyTorch `EpiGNN` model card & ablation table, local setup instructions, live demo link).
+- [x] Author 6-shot high-res screenshot guide & timed **3:00 Demo Video script** (`docs/DEMO_VIDEO_AND_SCREENSHOTS.md`) — *ready for solo creator screen recording & screenshot capture on `https://epi-cite.vercel.app`*:
+  - `0:00–0:28` Hook: The hidden "citation contagion" problem (*paper isn't retracted, yet built on retracted foundations*).
+  - `0:28–1:12` Live Showcase: Alzheimer's 2006 blast radius + **Hop 0 → Hop 3 GNN playback** + grounded Forensic Brief.
+  - `1:12–1:55` **"Whoa" Moment:** Live **What-If Retraction Simulator** + clicking an edge to inspect PyTorch NLI probabilities & `EpiGNN` attention attribution.
   - `1:55–2:30` Practical Researcher Value: Drag-and-drop Bibliography audit catching a hidden 2-hop upstream retraction.
   - `2:30–3:05` Under the Hood: Real pure-PyTorch `EpiGNN` Model Card (held-out ROC-AUC & ablation vs. baselines) + Responsible AI guardrails.
-- [ ] Draft & publish Devpost submission (Problem, Solution, AI Implementation, Live Demo URL, GitHub URL, Screenshots, Video).
-- [ ] Final clean-checkout verification (`git clone` test) & final live URL sanity check on Dec 25 evening.
+- [x] Draft complete Devpost submission kit (`docs/DEVPOST_SUBMISSION.md`: Problem, Solution, AI Implementation, Evaluation Metrics, Challenges, Built With tags, Live Demo URL, GitHub URL) — *ready to paste & publish on Devpost once video/screenshots are attached*.
+- [x] Final verification pass (`pytest backend/tests/` 26/26 passing, `npm run lint` 0 errors, zero leaked secrets in tracked files, live HTTPS stress-test passing on `https://epi-cite.vercel.app`).
 
 > **CHECKPOINT 7 (Final Submission Gate):**
 > - Live URL loads cleanly in incognito, GitHub repo is public with clean `README.md` and zero leaked secrets, demo video audio/visuals are sharp (<4 min), and Devpost submission is locked in **at least 6 hours before Dec 26 @ 5:00 AM GMT+7**.
