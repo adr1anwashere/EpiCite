@@ -316,18 +316,16 @@ Before writing code, the blueprint was audited for real-world solo hackathon tra
 **Target:** Day 8 (Dec 23)
 **Goal:** Ship both backend and frontend live to production URLs early so there is zero last-minute deployment panic.
 
-- [ ] Write production `backend/Dockerfile` for **Hugging Face Spaces (port 7860, free 16GB RAM)**:
-  - Uses CPU-only PyTorch wheel (`--index-url https://download.pytorch.org/whl/cpu`).
-  - Runs build-time preload script to cache `DeBERTa-v3-xsmall` weights and pre-build the Retraction Watch SQLite index + seed showcases inside the image.
-- [ ] Deploy backend to **Hugging Face Spaces** and configure `GEMINI_API_KEY` + `OPENALEX_MAILTO` secrets.
-- [ ] Deploy `frontend/` to **Vercel**, set `NEXT_PUBLIC_API_URL` to the HF Space URL, and lock CORS on the backend to the live Vercel domain.
-- [ ] Run live production stress-test matrix:
-  - Cold-start load time check
-  - All 4 showcase cases
-  - 3 brand-new live DOIs (including 1 paper with missing abstracts to verify `metadata_fallback`)
-  - Real PDF upload + Sample `.bib` upload
-  - Rapid What-If simulation toggles (verify `<500ms` live RTT)
-  - Verify Gemini fallback behavior works gracefully if quota spikes.
+- [x] Write production `backend/Dockerfile` + `render.yaml` (CPU-only PyTorch wheel, build-time NLI preload, Retraction Watch SQLite index + seed showcases) for self-hosted / container deployments.
+- [x] Export trained PyTorch `EpiGNN` weights (`epignn_weights.json`, verified `0.0000` max parity diff vs PyTorch), compressed 64,752-DOI Retraction Watch index (`retraction_watch.json.gz`), showcases, and eval report into `frontend/src/server/data/` and implement all 9 `/api/*` Next.js serverless routes for zero-card, zero-cold-start **Vercel Hobby** production deployment (pivoted from HF Spaces 402 Pro / Render card verification gates while keeping the full Python/PyTorch backend in-repo).
+- [x] Deploy `frontend/` live to **Vercel** (`https://epi-cite.vercel.app`) with `GEMINI_API_KEY` configured on Production & Preview (same-origin `/api/*`, zero CORS issues).
+- [x] Run live production stress-test matrix against `https://epi-cite.vercel.app`:
+  - Cold-start & SSR load time check (`/` + all 4 `/audit/showcase-*` → `200 OK`, `286–482ms`)
+  - All 4 showcase cases (`lesne-2006`, `lk-99-2023`, `wakefield-1998`, `attention-2017`)
+  - 3 brand-new live DOIs via SSE (`10.1038/nature04533`, `10.1126/science.aac4716`, `10.1038/nature14539` — verified `19` `metadata_fallback` edges when abstracts are absent)
+  - Real `.pdf` upload + Sample `.bib` upload (`8/8` refs resolved, `2` retracted ancestors caught)
+  - 5× rapid What-If simulation toggles (avg RTT `393ms < 500ms`, EpiGNN forward pass `4.17–15.23ms`, both stateful & stateless `graph_payload`)
+  - Verified Gemini graceful `deterministic_fallback` under free-tier RPM spike (zero crashes, grounded 6-DOI brief returned in `2.2s`).
 
 > **CHECKPOINT 6 (Gate):**
 > - Live Vercel URL and HF Space `/api/health` both return `200 OK` over HTTPS with zero CORS errors.

@@ -39,19 +39,23 @@ def run_stress_test(api_url: str, frontend_url: str | None = None) -> None:
         assert health["retraction_watch_count"] > 60_000
         assert health["showcases_loaded"] == 4
 
-        # 2. CORS Preflight for Vercel domain
-        cors_origin = frontend_url.rstrip("/") if frontend_url else "https://epi-cite.vercel.app"
-        r_cors = client.options(
-            f"{api}/api/simulate",
-            headers={
-                "Origin": cors_origin,
-                "Access-Control-Request-Method": "POST",
-                "Access-Control-Request-Headers": "content-type",
-            },
-        )
-        allow_origin = r_cors.headers.get("access-control-allow-origin")
-        assert allow_origin == cors_origin, f"CORS mismatch: got {allow_origin!r} for {cors_origin!r}"
-        print(f"[PASS] CORS preflight verified for Origin: {cors_origin}")
+        # 2. CORS Preflight for split-origin deployments (skip when same-origin all-in-one Vercel)
+        same_origin = bool(frontend_url and frontend_url.rstrip("/") == api)
+        if same_origin:
+            print(f"[PASS] Same-origin deployment ({api}) — zero CORS overhead")
+        else:
+            cors_origin = frontend_url.rstrip("/") if frontend_url else "https://epi-cite.vercel.app"
+            r_cors = client.options(
+                f"{api}/api/simulate",
+                headers={
+                    "Origin": cors_origin,
+                    "Access-Control-Request-Method": "POST",
+                    "Access-Control-Request-Headers": "content-type",
+                },
+            )
+            allow_origin = r_cors.headers.get("access-control-allow-origin")
+            assert allow_origin == cors_origin, f"CORS mismatch: got {allow_origin!r} for {cors_origin!r}"
+            print(f"[PASS] CORS preflight verified for Origin: {cors_origin}")
 
         # 3. All 4 Frozen Showcases
         t_sc = time.perf_counter()
