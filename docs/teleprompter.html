@@ -1,0 +1,1055 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EpiCite — Demo Teleprompter &amp; Shot List</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    :root[data-theme="dark"] {
+      --bg-canvas: #0E131D;
+      --bg-surface: #151C2B;
+      --bg-elevated: #1D2638;
+      --bg-guide: rgba(107, 155, 255, 0.08);
+      --border: #263147;
+      --border-strong: #374766;
+      --text-primary: #F1F5F9;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --accent: #6B9BFF;
+      --accent-soft: rgba(107, 155, 255, 0.16);
+      --crimson: #F87171;
+      --crimson-soft: rgba(248, 113, 113, 0.14);
+      --amber: #FBBF24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --emerald: #34D399;
+      --emerald-soft: rgba(52, 211, 153, 0.14);
+    }
+
+    :root[data-theme="light"] {
+      --bg-canvas: #FAF9F5;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #F3F0E8;
+      --bg-guide: rgba(27, 58, 107, 0.06);
+      --border: #E5E0D5;
+      --border-strong: #CFC7B8;
+      --text-primary: #141923;
+      --text-secondary: #4B5563;
+      --text-muted: #78716C;
+      --accent: #1B3A6B;
+      --accent-soft: rgba(27, 58, 107, 0.10);
+      --crimson: #B91C1C;
+      --crimson-soft: rgba(185, 28, 28, 0.10);
+      --amber: #B45309;
+      --amber-soft: rgba(180, 83, 9, 0.10);
+      --emerald: #15803D;
+      --emerald-soft: rgba(21, 128, 61, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Top Control Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 4px var(--emerald-soft);
+    }
+
+    .brand-dot.recording {
+      background: var(--crimson);
+      box-shadow: 0 0 0 4px var(--crimson-soft);
+      animation: pulse 1.2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .tabs {
+      display: flex;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 120ms ease, border-color 120ms ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      min-width: 96px;
+      justify-content: center;
+    }
+
+    .btn.active-toggle {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .slider-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-secondary);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 4px 10px;
+      font-family: "IBM Plex Mono", monospace;
+    }
+
+    .slider-group input[type="range"] {
+      width: 78px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .timer-pill {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      min-width: 108px;
+      text-align: center;
+    }
+
+    /* Section Jump Strip */
+    .jump-bar {
+      position: sticky;
+      top: 56px;
+      z-index: 40;
+      background: var(--bg-canvas);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .jump-chip {
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 120ms ease;
+    }
+
+    .jump-chip:hover, .jump-chip.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--text-primary);
+    }
+
+    /* Eye-level Webcam Reading Guide */
+    .reading-guide {
+      position: fixed;
+      top: 160px;
+      left: 0;
+      right: 0;
+      height: 86px;
+      background: var(--bg-guide);
+      border-top: 1px dashed var(--accent);
+      border-bottom: 1px dashed var(--accent);
+      pointer-events: none;
+      z-index: 10;
+      opacity: 0.7;
+      transition: opacity 150ms ease;
+    }
+
+    .reading-guide::before {
+      content: "EYE LINE · LOOK HERE";
+      position: absolute;
+      left: 16px;
+      top: 6px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      opacity: 0.85;
+    }
+
+    .reading-guide.hidden {
+      opacity: 0;
+    }
+
+    /* Teleprompter Main Column */
+    .prompter-shell {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 72px 28px 65vh;
+      position: relative;
+      z-index: 20;
+    }
+
+    .prompter-shell.mirrored {
+      transform: scaleX(-1);
+    }
+
+    .shortcut-hint {
+      text-align: center;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 34px;
+    }
+
+    .shortcut-hint kbd {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 1px 5px;
+      color: var(--text-secondary);
+    }
+
+    .segment {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 32px;
+      scroll-margin-top: 148px;
+    }
+
+    .segment-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .seg-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .seg-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .cues-box {
+      background: var(--bg-elevated);
+      border-left: 3px solid var(--amber);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 22px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .cues-box.hidden {
+      display: none;
+    }
+
+    .cues-label {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--amber);
+      margin-bottom: 6px;
+    }
+
+    .cues-box ol {
+      margin: 4px 0 0 18px;
+      padding: 0;
+    }
+
+    .cues-box li {
+      margin-bottom: 4px;
+    }
+
+    .narration {
+      font-family: "Newsreader", Georgia, serif;
+      font-size: var(--script-size, 34px);
+      line-height: 1.52;
+      color: var(--text-primary);
+      letter-spacing: -0.005em;
+    }
+
+    .narration p {
+      margin: 0 0 0.7em;
+    }
+
+    .narration p:last-child {
+      margin-bottom: 0;
+    }
+
+    .narration strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .narration em {
+      font-style: italic;
+      color: var(--text-primary);
+    }
+
+    .narration .stat {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.82em;
+      font-weight: 600;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .narration .stat.alert {
+      background: var(--crimson-soft);
+      color: var(--crimson);
+    }
+
+    .narration .pause {
+      display: inline-block;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.38em;
+      vertical-align: middle;
+      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 2px 6px;
+      margin: 0 6px;
+      letter-spacing: 0.04em;
+    }
+
+    /* Shot List Panel */
+    .shotlist-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 24px 80px;
+      display: none;
+    }
+
+    .shotlist-shell.visible {
+      display: block;
+    }
+
+    .prompter-wrapper.hidden {
+      display: none;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 24px;
+    }
+
+    .card h2 {
+      margin: 0 0 6px;
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .card .sub {
+      margin: 0 0 18px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .check-item {
+      display: grid;
+      grid-template-columns: 24px 1fr auto;
+      align-items: start;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      background: var(--bg-elevated);
+    }
+
+    .check-item.done {
+      opacity: 0.58;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--emerald);
+      cursor: pointer;
+    }
+
+    .check-title {
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 3px;
+    }
+
+    .check-desc {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .tag {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .copy-link {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11.5px;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .copy-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Countdown Overlay */
+    .countdown {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 14, 22, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 120px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .countdown.show {
+      display: flex;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span id="statusDot" class="brand-dot"></span>
+      <h1>EpiCite Teleprompter</h1>
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" id="tabPrompter" type="button">Teleprompter</button>
+        <button class="tab-btn" id="tabShots" type="button">Clips &amp; Screenshots</button>
+      </div>
+    </div>
+
+    <div class="controls" id="prompterControls">
+      <button class="btn btn-primary" id="playBtn" type="button">▶ Start (3s)</button>
+      <button class="btn" id="resetBtn" type="button" title="Reset to top (R)">↺ Reset</button>
+      <div class="timer-pill" id="timerDisplay">00:00 / 03:15</div>
+
+      <label class="slider-group" title="Scroll speed (↑ / ↓)">
+        <span>Speed</span>
+        <input type="range" id="speedRange" min="18" max="110" value="44" />
+        <span id="speedVal">44</span>
+      </label>
+
+      <label class="slider-group" title="Script font size">
+        <span>Size</span>
+        <input type="range" id="sizeRange" min="22" max="54" value="34" />
+        <span id="sizeVal">34px</span>
+      </label>
+
+      <button class="btn active-toggle" id="cuesBtn" type="button" title="Toggle action cues (C)">Cues: ON</button>
+      <button class="btn active-toggle" id="guideBtn" type="button" title="Toggle eye-line guide">Guide: ON</button>
+      <button class="btn" id="mirrorBtn" type="button" title="Mirror horizontally for beam-splitter">Mirror</button>
+      <button class="btn" id="themeBtn" type="button">Light</button>
+    </div>
+  </header>
+
+  <div class="prompter-wrapper" id="prompterWrapper">
+    <nav class="jump-bar" aria-label="Jump to script section">
+      <button class="jump-chip active" data-target="seg-1" type="button">1 · 0:00 Hook</button>
+      <button class="jump-chip" data-target="seg-2" type="button">2 · 0:28 Lesné + Hop Playback</button>
+      <button class="jump-chip" data-target="seg-3" type="button">3 · 1:12 What-If Simulator</button>
+      <button class="jump-chip" data-target="seg-4" type="button">4 · 1:55 Bibliography Audit</button>
+      <button class="jump-chip" data-target="seg-5" type="button">5 · 2:30 PyTorch Model Card</button>
+    </nav>
+
+    <div class="reading-guide" id="readingGuide"></div>
+
+    <main class="prompter-shell" id="prompterShell">
+      <div class="shortcut-hint">
+        Shortcuts: <kbd>Space</kbd> Play / Pause &nbsp;·&nbsp; <kbd>↑</kbd>/<kbd>↓</kbd> Speed &nbsp;·&nbsp; <kbd>C</kbd> Hide/Show Cues &nbsp;·&nbsp; <kbd>R</kbd> Reset &nbsp;·&nbsp; <kbd>1</kbd>–<kbd>5</kbd> Jump Section
+      </div>
+
+      <!-- SECTION 1 -->
+      <section class="segment" id="seg-1">
+        <div class="segment-head">
+          <span class="seg-badge">0:00 – 0:28 · PART 1</span>
+          <span class="seg-title">The Hook — Hidden Citation Contagion</span>
+        </div>
+        <div class="cues-box">
+          <div class="cues-label">On Screen (Clip 1 / Full-Screen Intro)</div>
+          Start on <strong>https://epi-cite.vercel.app</strong> (Landing Page + live green pill <code>64,752 retractions indexed · PyTorch 2.15.0</code>). Slowly hover over the 4 Showcase cards.
+        </div>
+        <div class="narration">
+          <p>Every year, thousands of scientific papers are retracted — yet existing tools like Zotero only warn you if a paper <em>itself</em> is retracted.</p>
+          <p>They go completely blind one hop deeper: Paper A looks totally fine, even when it's built on Paper B, which relies on Paper C — a paper quietly retracted years later for image fabrication. <span class="pause">BREATHE</span></p>
+          <p>I built <strong>EpiCite</strong> — <em>epidemiology for scientific citations</em> — to trace how retractions and failed replications ripple across up to three citation hops using OpenAlex, <span class="stat">64,752</span> indexed Retraction Watch records, PyTorch NLI, and a custom pure-PyTorch Graph Neural Network.</p>
+        </div>
+      </section>
+
+      <!-- SECTION 2 -->
+      <section class="segment" id="seg-2">
+        <div class="segment-head">
+          <span class="seg-badge">0:28 – 1:12 · PART 2</span>
+          <span class="seg-title">Real-World Showcase + GNN Hop Playback (Alzheimer's 2006)</span>
+        </div>
+        <div class="cues-box">
+          <div class="cues-label">On Screen (Clip 1 Continued)</div>
+          <ol>
+            <li>Click <strong>"Lesné et al. 2006 · Aβ*56"</strong> showcase card (&lt;1s load).</li>
+            <li>Point briefly to Top KPI Bar: <strong>Integrity 5.7 (Compromised)</strong>, <strong>5 retracted ancestors</strong>, and the <strong>Forensic Brief</strong>.</li>
+            <li>Click one <code>[DOI]</code> chip inside the brief → graph pans &amp; highlights that paper.</li>
+            <li>Click <strong>Play</strong> on bottom <strong>GNN Hop Playback</strong> (<code>Hop 0 → Hop 3</code>).</li>
+          </ol>
+        </div>
+        <div class="narration">
+          <p>Let's open the infamous 2006 <em>Nature</em> Alzheimer's A-beta-star-56 paper, retracted in 2024.</p>
+          <p>Immediately, EpiCite maps its multi-hop citation blast radius — scoring it <span class="stat alert">5.7 / 100 · Compromised</span>, with five retracted papers across its lineage. <span class="pause">BEAT</span></p>
+          <p>On the right is our strictly DOI-grounded <strong>Forensic Audit Brief</strong> generated by Gemini — every citation chip links directly to a verified node in the graph, with zero hallucinated DOIs.</p>
+          <p>And down here is <strong>GNN Hop Playback</strong>: these aren't hand-coded animations — as I scrub from Hop 0 to Hop 3, you're watching the actual layer-by-layer hidden scores from our 3-layer PyTorch <strong>EpiGNN</strong> as epistemic risk cascades downstream.</p>
+        </div>
+      </section>
+
+      <!-- SECTION 3 -->
+      <section class="segment" id="seg-3">
+        <div class="segment-head">
+          <span class="seg-badge">1:12 – 1:55 · PART 3</span>
+          <span class="seg-title">The "Whoa" Moment — Live What-If Retraction Simulator</span>
+        </div>
+        <div class="cues-box">
+          <div class="cues-label">On Screen (Clip 2)</div>
+          <ol>
+            <li>Return Home → click <strong>"Attention Is All You Need · 2017"</strong> (<code>84.1 Verified</code>).</li>
+            <li>Click a prominent <strong>Hop 1</strong> node → inspect <strong>GNN Layer bars</strong>, <strong>Attention α</strong>, and <strong>NLI Stance</strong>.</li>
+            <li>Click <strong>"Simulate retraction of this paper"</strong> → watch shockwaves &amp; delta badges ripple live (~10ms GNN compute).</li>
+            <li>Optional: flip <strong>Light / Dark</strong> once briefly, then click <strong>Reset simulation</strong>.</li>
+          </ol>
+        </div>
+        <div class="narration">
+          <p>Now let's look at a healthy control — Vaswani et al.'s <em>Attention Is All You Need</em>, scoring <span class="stat">84.1 · Verified</span>.</p>
+          <p>Click any node, and the Inspector exposes our <strong>EpiGNN</strong> per-layer scores, learned graph attention weights alpha, and PyTorch NLI stance probabilities. <span class="pause">PAUSE</span></p>
+          <p>Now watch what happens when I ask a counterfactual question: <em>what if this foundational upstream paper were retracted tomorrow?</em></p>
+          <p>I click <strong>Simulate Retraction</strong> — our <strong>EpiGNN</strong> re-runs forward inference in under <span class="stat">15 ms</span>, sending a live contagion shockwave through the graph and updating every downstream paper's score and delta badge in real time.</p>
+        </div>
+      </section>
+
+      <!-- SECTION 4 -->
+      <section class="segment" id="seg-4">
+        <div class="segment-head">
+          <span class="seg-badge">1:55 – 2:30 · PART 4</span>
+          <span class="seg-title">Practical Researcher Workflow — Draft Bibliography Audit</span>
+        </div>
+        <div class="cues-box">
+          <div class="cues-label">On Screen (Clip 3)</div>
+          <ol>
+            <li>Return Home → switch to <strong>"Upload PDF or .bib"</strong> tab.</li>
+            <li>Click <strong>"Try sample bibliography (.bib) →"</strong> (~5 seconds live).</li>
+            <li>Highlight the <code>Draft Manuscript</code> root node, the <strong>2 caught retracted ancestors</strong>, and click <strong>Export .md</strong>.</li>
+          </ol>
+        </div>
+        <div class="narration">
+          <p>Beyond famous controversies, researchers and students can drag and drop their own draft PDF or BibTeX bibliography before submitting a manuscript.</p>
+          <p>Clicking <strong>Try sample bibliography</strong> parses every reference, resolves them against OpenAlex and our <span class="stat">64,752</span>-DOI Retraction Watch index, and immediately flags hidden retracted foundations in the draft — complete with a one-click Markdown and print-ready PDF audit report.</p>
+        </div>
+      </section>
+
+      <!-- SECTION 5 -->
+      <section class="segment" id="seg-5">
+        <div class="segment-head">
+          <span class="seg-badge">2:30 – 3:15 · PART 5</span>
+          <span class="seg-title">Under the Hood — PyTorch EpiGNN Model Card &amp; Responsible AI</span>
+        </div>
+        <div class="cues-box">
+          <div class="cues-label">On Screen (Clip 4 + Outro)</div>
+          <ol>
+            <li>Click <strong>"Model card"</strong> in the top-right header.</li>
+            <li>Point to <strong>8,059 parameters</strong>, <strong>198 real subgraphs</strong>, <strong>0.8867 ROC-AUC</strong> (vs <code>0.5600</code> baselines), <strong>100.0% Monotonicity</strong>, <strong>1.11 ms CPU</strong>.</li>
+          </ol>
+        </div>
+        <div class="narration">
+          <p>Finally, under the hood, every metric is open in our <strong>PyTorch Model Card</strong>.</p>
+          <p><strong>EpiGNN</strong> is a pure-<code>torch.nn</code> 3-layer Edge-Conditioned Graph Attention Network trained on <span class="stat">198</span> real OpenAlex and Retraction Watch subgraphs — zero synthetic training data.</p>
+          <p>On held-out validation graphs, it achieves <span class="stat">0.887 ROC-AUC</span> and <span class="stat">100%</span> counterfactual monotonicity, decisively beating fixed hop-decay and naive one-hop baselines at <span class="stat alert">0.560</span>. <span class="pause">SMILE</span></p>
+          <p>And for Responsible AI, whenever an abstract is missing, EpiCite never guesses stance — it explicitly labels the edge <em>Unverified / Metadata Only</em>. <span class="pause">SLOW DOWN</span></p>
+          <p>As someone who's done paper-based research, this is the tool I wish existed on day one — because science only moves forward when we know which foundations still hold.</p>
+          <p>Retractions shouldn't vanish quietly into footnotes; <strong>they should light up the map.</strong> <span class="pause">BEAT</span></p>
+          <p>That's <strong>EpiCite</strong>. Try it live at <strong>epi-cite.vercel.app</strong> — and see what your citations are really built on.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- TAB 2: CLIPS & SCREENSHOTS CHECKLIST -->
+  <section class="shotlist-shell" id="shotlistShell">
+    <div class="card">
+      <h2>Option A — 4 Silent Screen Clips (for Remotion Editing)</h2>
+      <p class="sub">Record at <strong>1440×900</strong> in a clean incognito Chrome window (<code>Cmd + Shift + 5</code> → Record Selected Portion, no mic needed). Drop all files + your talking-head video into <code>demo_assets/</code>.</p>
+
+      <label class="check-item" data-check="vid-talk">
+        <input type="checkbox" />
+        <div>
+          <div class="check-title">0. Talking-Head / Voiceover Take (Reading This Teleprompter)</div>
+          <div class="check-desc">Camera + mic in a quiet room. Don't stress small stumbles or pauses — Remotion will trim silences cleanly and sync every cut to your words!</div>
+        </div>
+        <span class="tag">~3:00 · .mov/.mp4</span>
+      </label>
+
+      <label class="check-item" data-check="clip-1">
+        <input type="checkbox" />
+        <div>
+          <div class="check-title">Clip 1 · Landing Page → Lesné 2006 → [DOI] Click → GNN Hop Playback</div>
+          <div class="check-desc">Start on <a class="copy-link" href="https://epi-cite.vercel.app" target="_blank">epi-cite.vercel.app</a>, hover the 4 cards slowly, open <strong>Lesné et al. 2006</strong>, click 1 <code>[DOI]</code> chip in the Forensic Brief, then press <strong>Play</strong> on the Hop 0→3 bar.</div>
+        </div>
+        <span class="tag">~45s · Silent</span>
+      </label>
+
+      <label class="check-item" data-check="clip-2">
+        <input type="checkbox" />
+        <div>
+          <div class="check-title">Clip 2 · Attention 2017 → Inspector → Live What-If Retraction</div>
+          <div class="check-desc">Open <a class="copy-link" href="https://epi-cite.vercel.app/audit/showcase-attention-2017" target="_blank">/audit/showcase-attention-2017</a>, click a Hop 1 node, pause 2s on GNN layers + NLI bars, click <strong>Simulate retraction of this paper</strong>, let ripple settle 3s, toggle Light/Dark once.</div>
+        </div>
+        <span class="tag">~35s · Silent</span>
+      </label>
+
+      <label class="check-item" data-check="clip-3">
+        <input type="checkbox" />
+        <div>
+          <div class="check-title">Clip 3 · Draft Bibliography Upload (.bib)</div>
+          <div class="check-desc">On <a class="copy-link" href="https://epi-cite.vercel.app" target="_blank">epi-cite.vercel.app</a>, click <strong>Upload PDF or .bib</strong> → click <strong>Try sample bibliography (.bib) →</strong> → wait for graph to render → hover retracted nodes &amp; Export button.</div>
+        </div>
+        <span class="tag">~25s · Silent</span>
+      </label>
+
+      <label class="check-item" data-check="clip-4">
+        <input type="checkbox" />
+        <div>
+          <div class="check-title">Clip 4 · PyTorch EpiGNN Model Card Modal</div>
+          <div class="check-desc">Click <strong>Model card</strong> in the top-right header, scroll slowly down through the 8,059 params, 198 real graphs, and the 3-row baseline ablation table (<code>0.8867</code> vs <code>0.5600</code>).</div>
+        </div>
+        <span class="tag">~20s · Silent</span>
+      </label>
+    </div>
+
+    <div class="card">
+      <h2>6 Devpost Gallery Screenshots (1440×900)</h2>
+      <p class="sub">Capture with <code>Cmd + Shift + 4</code> → Space → click Chrome window (or crop clean viewport).</p>
+
+      <label class="check-item" data-check="shot-1">
+        <input type="checkbox" />
+        <div>
+          <div class="check-title">01-landing-dark.png (Great Devpost Cover Thumbnail!)</div>
+          <div class="check-desc"><a class="copy-link" href="https://epi-cite.vercel.app" target="_blank">https://epi-cite.vercel.app</a> — Paper lookup + all 4 Showcase cards + green <code>64,752 retractions indexed</code> pill.</div>
+        </div>
+        <span class="tag">Dark</span>
+      </label>
+
+      <label class="check-item" data-check="shot-2">
+        <input type="checkbox" />
+        <div>
+          <div class="check-title">02-alzheimers-blast-radius-light.png</div>
+          <div class="check-desc"><a class="copy-link" href="https://epi-cite.vercel.app/audit/showcase-lesne-2006" target="_blank">/audit/showcase-lesne-2006</a> — Forensic Brief tab open, Hop 3 active, <em>Archival Paper</em> light palette.</div>
+        </div>
+        <span class="tag">Light</span>
+      </label>
+
+      <label class="check-item" data-check="shot-3">
+        <input type="checkbox" />
+        <div>
+          <div class="check-title">03-what-if-simulation-delta.png</div>
+          <div class="check-desc"><a class="copy-link" href="https://epi-cite.vercel.app/audit/showcase-attention-2017" target="_blank">/audit/showcase-attention-2017</a> — Hop 1 node toggled <strong>Simulate Retraction</strong> showing <code>−Δ</code> badges + Inspector bars.</div>
+        </div>
+        <span class="tag">Light / Dark</span>
+      </label>
+
+      <label class="check-item" data-check="shot-4">
+        <input type="checkbox" />
+        <div>
+          <div class="check-title">04-lk99-contradictions.png</div>
+          <div class="check-desc"><a class="copy-link" href="https://epi-cite.vercel.app/audit/showcase-lk-99-2023" target="_blank">/audit/showcase-lk-99-2023</a> — Dashed red <code>Contradicts</code> edges &amp; Watchlist (<code>67.9</code>) tier.</div>
+        </div>
+        <span class="tag">Dark</span>
+      </label>
+
+      <label class="check-item" data-check="shot-5">
+        <input type="checkbox" />
+        <div>
+          <div class="check-title">05-bibliography-audit.png</div>
+          <div class="check-desc">Upload tab → <strong>Try sample bibliography (.bib)</strong> → resulting Draft Manuscript risk graph showing 2 retracted ancestors.</div>
+        </div>
+        <span class="tag">Light</span>
+      </label>
+
+      <label class="check-item" data-check="shot-6">
+        <input type="checkbox" />
+        <div>
+          <div class="check-title">06-pytorch-model-card.png</div>
+          <div class="check-desc">Open <strong>Model card</strong> modal showing <code>EpiGNN v1.0</code>, <code>0.8867</code> ROC-AUC, <code>100.0%</code> Monotonicity, and baseline ablation table.</div>
+        </div>
+        <span class="tag">Dark</span>
+      </label>
+    </div>
+  </section>
+
+  <div class="countdown" id="countdownOverlay">3</div>
+
+  <script>
+    const playBtn = document.getElementById("playBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const speedRange = document.getElementById("speedRange");
+    const speedVal = document.getElementById("speedVal");
+    const sizeRange = document.getElementById("sizeRange");
+    const sizeVal = document.getElementById("sizeVal");
+    const cuesBtn = document.getElementById("cuesBtn");
+    const guideBtn = document.getElementById("guideBtn");
+    const mirrorBtn = document.getElementById("mirrorBtn");
+    const themeBtn = document.getElementById("themeBtn");
+    const timerDisplay = document.getElementById("timerDisplay");
+    const statusDot = document.getElementById("statusDot");
+    const readingGuide = document.getElementById("readingGuide");
+    const prompterShell = document.getElementById("prompterShell");
+    const countdownOverlay = document.getElementById("countdownOverlay");
+    const tabPrompter = document.getElementById("tabPrompter");
+    const tabShots = document.getElementById("tabShots");
+    const prompterWrapper = document.getElementById("prompterWrapper");
+    const shotlistShell = document.getElementById("shotlistShell");
+    const prompterControls = document.getElementById("prompterControls");
+
+    let isPlaying = false;
+    let isCountingDown = false;
+    let lastFrameTs = null;
+    let elapsedMs = 0;
+    let scrollRemainder = 0;
+    let showCues = true;
+    let showGuide = true;
+
+    function formatTime(ms) {
+      const totalSec = Math.floor(ms / 1000);
+      const m = String(Math.floor(totalSec / 60)).padStart(2, "0");
+      const s = String(totalSec % 60).padStart(2, "0");
+      return `${m}:${s} / 03:15`;
+    }
+
+    function updateTimer() {
+      timerDisplay.textContent = formatTime(elapsedMs);
+    }
+
+    function stopScrolling() {
+      isPlaying = false;
+      lastFrameTs = null;
+      playBtn.textContent = elapsedMs > 0 ? "▶ Resume" : "▶ Start (3s)";
+      statusDot.classList.remove("recording");
+    }
+
+    function startScrollingNow() {
+      isPlaying = true;
+      lastFrameTs = performance.now();
+      playBtn.textContent = "❚❚ Pause";
+      statusDot.classList.add("recording");
+      requestAnimationFrame(tick);
+    }
+
+    function startWithCountdown() {
+      if (isCountingDown) return;
+      if (elapsedMs > 0) {
+        startScrollingNow();
+        return;
+      }
+      isCountingDown = true;
+      let count = 3;
+      countdownOverlay.textContent = String(count);
+      countdownOverlay.classList.add("show");
+      const iv = setInterval(() => {
+        count -= 1;
+        if (count <= 0) {
+          clearInterval(iv);
+          countdownOverlay.classList.remove("show");
+          isCountingDown = false;
+          startScrollingNow();
+        } else {
+          countdownOverlay.textContent = String(count);
+        }
+      }, 900);
+    }
+
+    function tick(now) {
+      if (!isPlaying) return;
+      const dt = Math.min(now - lastFrameTs, 100);
+      lastFrameTs = now;
+      elapsedMs += dt;
+      updateTimer();
+
+      const pxPerSec = Number(speedRange.value);
+      scrollRemainder += (pxPerSec * dt) / 1000;
+      if (scrollRemainder >= 1) {
+        const move = Math.floor(scrollRemainder);
+        scrollRemainder -= move;
+        window.scrollBy(0, move);
+      }
+
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (atBottom) {
+        stopScrolling();
+        return;
+      }
+      requestAnimationFrame(tick);
+    }
+
+    playBtn.addEventListener("click", () => {
+      if (isPlaying) stopScrolling();
+      else startWithCountdown();
+    });
+
+    resetBtn.addEventListener("click", () => {
+      stopScrolling();
+      elapsedMs = 0;
+      scrollRemainder = 0;
+      updateTimer();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    speedRange.addEventListener("input", () => {
+      speedVal.textContent = speedRange.value;
+    });
+
+    sizeRange.addEventListener("input", () => {
+      const px = `${sizeRange.value}px`;
+      sizeVal.textContent = px;
+      document.documentElement.style.setProperty("--script-size", px);
+    });
+
+    cuesBtn.addEventListener("click", () => {
+      showCues = !showCues;
+      cuesBtn.textContent = showCues ? "Cues: ON" : "Cues: OFF";
+      cuesBtn.classList.toggle("active-toggle", showCues);
+      document.querySelectorAll(".cues-box").forEach((el) => el.classList.toggle("hidden", !showCues));
+    });
+
+    guideBtn.addEventListener("click", () => {
+      showGuide = !showGuide;
+      guideBtn.textContent = showGuide ? "Guide: ON" : "Guide: OFF";
+      guideBtn.classList.toggle("active-toggle", showGuide);
+      readingGuide.classList.toggle("hidden", !showGuide);
+    });
+
+    mirrorBtn.addEventListener("click", () => {
+      const active = prompterShell.classList.toggle("mirrored");
+      mirrorBtn.classList.toggle("active-toggle", active);
+    });
+
+    themeBtn.addEventListener("click", () => {
+      const html = document.documentElement;
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+      themeBtn.textContent = next === "dark" ? "Light" : "Dark";
+    });
+
+    // Jump chips
+    const jumpChips = Array.from(document.querySelectorAll(".jump-chip"));
+    jumpChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const el = document.getElementById(chip.dataset.target);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    // Highlight active section on scroll
+    const segments = Array.from(document.querySelectorAll(".segment"));
+    window.addEventListener("scroll", () => {
+      const refY = 210;
+      let activeId = "seg-1";
+      for (const seg of segments) {
+        if (seg.getBoundingClientRect().top <= refY) activeId = seg.id;
+      }
+      jumpChips.forEach((c) => c.classList.toggle("active", c.dataset.target === activeId));
+    }, { passive: true });
+
+    // Tabs
+    tabPrompter.addEventListener("click", () => {
+      tabPrompter.classList.add("active");
+      tabShots.classList.remove("active");
+      prompterWrapper.classList.remove("hidden");
+      shotlistShell.classList.remove("visible");
+      prompterControls.style.display = "flex";
+    });
+
+    tabShots.addEventListener("click", () => {
+      stopScrolling();
+      tabShots.classList.add("active");
+      tabPrompter.classList.remove("active");
+      prompterWrapper.classList.add("hidden");
+      shotlistShell.classList.add("visible");
+      prompterControls.style.display = "none";
+    });
+
+    // Persistent checklist state in localStorage
+    const STORAGE_KEY = "epicite_demo_shotlist_v1";
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    document.querySelectorAll(".check-item").forEach((item) => {
+      const key = item.dataset.check;
+      const box = item.querySelector('input[type="checkbox"]');
+      if (saved[key]) {
+        box.checked = true;
+        item.classList.add("done");
+      }
+      box.addEventListener("change", () => {
+        saved[key] = box.checked;
+        item.classList.toggle("done", box.checked);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+      });
+    });
+
+    // Keyboard shortcuts
+    window.addEventListener("keydown", (e) => {
+      if (tabShots.classList.contains("active")) return;
+      if (e.target.tagName === "INPUT") return;
+      if (e.code === "Space") {
+        e.preventDefault();
+        playBtn.click();
+      } else if (e.code === "ArrowUp") {
+        e.preventDefault();
+        speedRange.value = Math.min(110, Number(speedRange.value) + 4);
+        speedVal.textContent = speedRange.value;
+      } else if (e.code === "ArrowDown") {
+        e.preventDefault();
+        speedRange.value = Math.max(18, Number(speedRange.value) - 4);
+        speedVal.textContent = speedRange.value;
+      } else if (e.key.toLowerCase() === "r") {
+        resetBtn.click();
+      } else if (e.key.toLowerCase() === "c") {
+        cuesBtn.click();
+      } else if (["1", "2", "3", "4", "5"].includes(e.key)) {
+        const el = document.getElementById(`seg-${e.key}`);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  </script>
+</body>
+</html>

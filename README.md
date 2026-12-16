@@ -3,11 +3,13 @@
 **Trace the hidden multi-hop blast radius of retracted and contested science using OpenAlex, Retraction Watch, PyTorch NLI, and a custom 3-layer pure-PyTorch Graph Neural Network (`EpiGNN`).**
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-epi--cite.vercel.app-1B3A6B?style=flat-square)](https://epi-cite.vercel.app)
+[![Demo Video](https://img.shields.io/badge/Demo%20Video-YouTube%201080p-C23B3B?style=flat-square)](https://youtu.be/ItCGIDY5MxI)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.15%20Pure%20torch.nn-B91C1C?style=flat-square)](ml/model.py)
 [![Retraction Watch](https://img.shields.io/badge/Retraction%20Watch-64%2C752%20DOIs-B45309?style=flat-square)](backend/scripts/index_retraction_watch.py)
 [![SLAY HACKS 2026](https://img.shields.io/badge/SLAY%20HACKS-2026-15803D?style=flat-square)](https://slayy-hacks.devpost.com/)
 
 > **Live App:** https://epi-cite.vercel.app (zero login, instant showcases + live DOI/PDF/BibTeX auditing)
+> **Demo Video:** https://youtu.be/ItCGIDY5MxI (3m 53s Full HD walkthrough)
 
 ---
 

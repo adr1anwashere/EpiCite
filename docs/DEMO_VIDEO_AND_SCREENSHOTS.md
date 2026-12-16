@@ -40,12 +40,12 @@
 - **Narration:**
   > "Beyond famous controversies, researchers and students can drag and drop their own draft PDF or BibTeX bibliography before submitting a manuscript. Clicking **Try sample bibliography** parses every reference, resolves them against OpenAlex and our 64,752-DOI Retraction Watch index, and immediately flags hidden retracted foundations in the draft — complete with a one-click Markdown and print-ready PDF audit report."
 
-### `2:30 – 3:05` · Under the Hood: Real Pure-PyTorch `EpiGNN` Model Card & Responsible AI
+### `2:30 – 3:15` · Under the Hood: Real Pure-PyTorch `EpiGNN` Model Card & Responsible AI
 - **On Screen:**
   1. Click **"Model card"** in the top-right header.
   2. Highlight the metrics & ablation table: **8,059 parameters**, **198 real OpenAlex + Retraction Watch subgraphs**, **Held-out ROC-AUC `0.8867`** (vs `0.5600` for Fixed Hop-Decay and Naive 1-Hop baselines), **100.0% Counterfactual Monotonicity**, **`1.11 ms` CPU latency**.
 - **Narration:**
-  > "Finally, under the hood, every metric is open in our **PyTorch Model Card**. `EpiGNN` is a pure-`torch.nn` 3-layer Edge-Conditioned Graph Attention Network trained on 198 real OpenAlex and Retraction Watch subgraphs — zero synthetic training data. On held-out validation graphs, it achieves **0.887 ROC-AUC** and **100% counterfactual monotonicity**, decisively beating fixed hop-decay and naive 1-hop baselines at `0.560`. And for Responsible AI, whenever an abstract is missing, EpiCite never guesses stance — it explicitly labels the edge *Unverified / Metadata Only*. Try it live right now at **epi-cite.vercel.app**. Thank you!"
+  > "Finally, under the hood, every metric is open in our **PyTorch Model Card**. `EpiGNN` is a pure-`torch.nn` 3-layer Edge-Conditioned Graph Attention Network trained on 198 real OpenAlex and Retraction Watch subgraphs — zero synthetic training data. On held-out validation graphs, it achieves **0.887 ROC-AUC** and **100% counterfactual monotonicity**, decisively beating fixed hop-decay and naive 1-hop baselines at `0.560`. And for Responsible AI, whenever an abstract is missing, EpiCite never guesses stance — it explicitly labels the edge *Unverified / Metadata Only*. As someone who's done paper-based research, this is the tool I wish existed on day one — because science only moves forward when we know which foundations still hold. Retractions shouldn't vanish quietly into footnotes; they should light up the map. That's **EpiCite**. Try it live at **epi-cite.vercel.app** — and see what your citations are really built on."
 
 ---
 

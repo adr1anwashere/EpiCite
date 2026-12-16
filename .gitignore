@@ -36,6 +36,12 @@ ml/data/*.csv
 !backend/seed_data/showcases.json
 !backend/seed_data/sample_bibliography.bib
 
+# Demo Video Raw Footage, Intermediate Renders & Audio Stems
+Demo video/
+demo_assets/
+video/out/
+video/public/media/
+
 # OS & Editor
 .DS_Store
 Thumbs.db

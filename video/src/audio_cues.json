@@ -1,0 +1,118 @@
+{
+  "cues": [
+    {
+      "tSec": 0.15,
+      "sfx": "sfx_whoosh",
+      "gain": 0.45,
+      "reason": "Intro Title Card reveal"
+    },
+    {
+      "tSec": 25.75,
+      "sfx": "sfx_reveal",
+      "gain": 0.34,
+      "reason": "'Therefore, I built EpiCite' -> live app reveal"
+    },
+    {
+      "tSec": 45.45,
+      "sfx": "sfx_whoosh",
+      "gain": 0.38,
+      "reason": "Transition into Act 2 (Lesne 2006)"
+    },
+    {
+      "tSec": 53.75,
+      "sfx": "sfx_click",
+      "gain": 0.52,
+      "reason": "Lesne 2006 blast radius reveal"
+    },
+    {
+      "tSec": 70.65,
+      "sfx": "sfx_click",
+      "gain": 0.48,
+      "reason": "[DOI] citation chip click"
+    },
+    {
+      "tSec": 81.6,
+      "sfx": "sfx_hop_1",
+      "gain": 0.42,
+      "reason": "GNN Hop Playback -> Hop 1"
+    },
+    {
+      "tSec": 83.4,
+      "sfx": "sfx_hop_2",
+      "gain": 0.45,
+      "reason": "GNN Hop Playback -> Hop 2"
+    },
+    {
+      "tSec": 85.2,
+      "sfx": "sfx_hop_3",
+      "gain": 0.48,
+      "reason": "GNN Hop Playback -> Hop 3"
+    },
+    {
+      "tSec": 92.35,
+      "sfx": "sfx_whoosh",
+      "gain": 0.38,
+      "reason": "Transition into Act 3 (Attention 2017)"
+    },
+    {
+      "tSec": 99.95,
+      "sfx": "sfx_click",
+      "gain": 0.5,
+      "reason": "Click Hop 1 node -> Inspector"
+    },
+    {
+      "tSec": 117.65,
+      "sfx": "sfx_shockwave",
+      "gain": 0.55,
+      "reason": "Simulate Retraction shockwave ripple"
+    },
+    {
+      "tSec": 131.8,
+      "sfx": "sfx_whoosh",
+      "gain": 0.38,
+      "reason": "Transition into Act 4 (Bibliography Audit)"
+    },
+    {
+      "tSec": 141.35,
+      "sfx": "sfx_click",
+      "gain": 0.5,
+      "reason": "Click Try Sample Bibliography"
+    },
+    {
+      "tSec": 152.2,
+      "sfx": "sfx_reveal",
+      "gain": 0.4,
+      "reason": "Flags 2 hidden retracted foundations"
+    },
+    {
+      "tSec": 161.35,
+      "sfx": "sfx_whoosh",
+      "gain": 0.38,
+      "reason": "Transition into Act 5 (PyTorch Model Card)"
+    },
+    {
+      "tSec": 165.1,
+      "sfx": "sfx_reveal",
+      "gain": 0.38,
+      "reason": "PyTorch Model Card opens"
+    },
+    {
+      "tSec": 180.5,
+      "sfx": "sfx_hop_3",
+      "gain": 0.36,
+      "reason": "0.887 ROC-AUC highlight"
+    },
+    {
+      "tSec": 220.45,
+      "sfx": "sfx_whoosh",
+      "gain": 0.35,
+      "reason": "'They should light up the map' -> full closer"
+    },
+    {
+      "tSec": 222.85,
+      "sfx": "sfx_outro_resolve",
+      "gain": 0.42,
+      "reason": "'That's EpiCite' warm harmonic resolve"
+    }
+  ]
+}

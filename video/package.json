@@ -1,0 +1,25 @@
+{
+  "name": "epicite-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion motion graphics & demo video suite for EpiCite (SLAY HACKS 2026)",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render:smoke": "remotion render src/index.ts SmokeTest out/smoke_test.mp4",
+    "render:draft": "remotion render src/index.ts EpiCiteDemo out/draft_720p.mp4 --scale=0.6667",
+    "render:master": "remotion render src/index.ts EpiCiteDemo out/EpiCite_Demo_SLAY_HACKS_2026.mp4 --crf=18"
+  },
+  "dependencies": {
+    "@remotion/captions": "^4.0.242",
+    "@remotion/cli": "^4.0.242",
+    "@remotion/media-utils": "^4.0.242",
+    "playwright": "^1.50.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.242"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.7.0"
+  }
+}
